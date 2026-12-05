@@ -1,0 +1,16 @@
+.shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: env(safe-area-inset-top) max(28px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(28px, env(safe-area-inset-left));
+}
+.waiting {
+  min-height: 60vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: var(--muted);
+}
+.waiting p { margin: 4px 0; }
+.hint { font-size: 13px; color: var(--faint); }
+.hint code { font-family: var(--mono); color: var(--muted); }
+@media (max-width: 640px) { .shell { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); } }

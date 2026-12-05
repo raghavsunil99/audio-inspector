@@ -1,0 +1,9 @@
+.card { padding: 18px; }
+.list { list-style: none; margin: 10px 0 0; padding: 0; }
+.list li { display: flex; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+.list li svg { flex-shrink: 0; margin-top: 2px; }
+.label { font-size: 13px; }
+.detail { font-size: 12px; color: var(--faint); margin-top: 2px; }
+.ok { color: var(--success); }
+.fail { color: var(--alert); }
+.manual { color: var(--muted); }

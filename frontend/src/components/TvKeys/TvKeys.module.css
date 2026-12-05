@@ -1,0 +1,15 @@
+.pad {
+  display: grid; gap: 5px;
+  grid-template-columns: repeat(3, 42px); grid-template-rows: repeat(3, 42px);
+  grid-template-areas: 'back up .' 'left center right' '. down .';
+}
+.up { grid-area: up; } .down { grid-area: down; } .left { grid-area: left; } .right { grid-area: right; } .center { grid-area: center; } .back { grid-area: back; }
+.key {
+  border-radius: 12px; border: 1px solid var(--line-strong); background: var(--card-2); color: var(--text);
+  display: grid; place-items: center; transition: background 0.15s, transform 0.08s;
+}
+.key:hover:not(:disabled) { background: #2b2f37; }
+.key:active:not(:disabled) { transform: scale(0.94); background: color-mix(in srgb, var(--accent) 25%, var(--card-2)); }
+.key:disabled { opacity: 0.35; cursor: default; }
+.center { border-radius: 50%; background: color-mix(in srgb, var(--accent) 16%, var(--card-2)); }
+.ok { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }

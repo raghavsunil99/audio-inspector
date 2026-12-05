@@ -1,0 +1,11 @@
+node_modules/
+server/data/
+frontend/dist/
+android-build/
+*.apk
+.DS_Store
+release/
+
+# local tooling
+.claude/
+*.log

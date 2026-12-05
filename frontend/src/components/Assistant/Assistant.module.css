@@ -1,0 +1,27 @@
+.card { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.head { display: flex; justify-content: space-between; align-items: baseline; }
+.head :global(.eyebrow) { display: inline-flex; align-items: center; gap: 6px; }
+.clear, .link { background: none; border: 0; padding: 0; color: var(--accent); font-size: 12px; }
+.link { font-size: inherit; text-decoration: underline; }
+.note { margin: 0; font-size: 13px; color: var(--muted); }
+.ideas { display: flex; flex-wrap: wrap; gap: 8px; }
+.idea { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--card-2); color: var(--text); font-size: 13px; }
+.idea:hover:not(:disabled) { background: #2b2f37; }
+.log { display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; padding-right: 4px; }
+.msg { max-width: 82%; padding: 9px 13px; border-radius: 14px; font-size: 14px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.user { align-self: flex-end; background: color-mix(in srgb, var(--accent) 22%, var(--card-2)); border-bottom-right-radius: 4px; }
+.model { align-self: flex-start; background: var(--card-2); border-bottom-left-radius: 4px; }
+.err { color: var(--warn); }
+.thinking { color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.actions span { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(66, 214, 155, 0.12); color: var(--success); }
+.form { display: flex; gap: 8px; }
+.form :global(.input) { flex: 1; }
+.form :global(.btn) { display: grid; place-items: center; padding: 8px 14px; }
+.stats { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--line); }
+.statsText { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 240px; font-size: 12.5px; color: var(--muted); }
+.statsText strong { font-size: 13px; color: var(--text); font-weight: 600; }
+.statsMsg { color: var(--text); }
+.statsBtns { display: flex; gap: 8px; flex-wrap: wrap; }
+.statsBtns :global(.btn) { display: inline-flex; align-items: center; gap: 6px; }
+.privacy { margin: 0; font-size: 11.5px; color: var(--faint); }

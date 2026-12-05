@@ -1,0 +1,47 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.mark {
+  width: 34px; height: 34px; border-radius: 11px;
+  display: grid; place-items: center;
+  background: linear-gradient(140deg, #8b9dff, #5b4dd6);
+  color: #fff;
+  box-shadow: 0 6px 20px -6px rgba(139, 157, 255, 0.6);
+}
+.name { font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
+
+.pills { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+.pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 12px; border-radius: 999px;
+  background: var(--card); border: 1px solid var(--line);
+  font-size: 12px; font-weight: 500; color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+}
+.dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.live { color: var(--success); }
+.live .dot { animation: pulse 2s ease-in-out infinite; }
+.demo { color: var(--warn); }
+.bad { color: var(--alert); }
+.okDot { background: var(--success); }
+.badDot { background: var(--alert); }
+
+.nav { display: flex; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 3px; }
+.nav button {
+  width: 34px; height: 30px; border: 0; border-radius: 9px;
+  background: transparent; color: var(--muted);
+  display: grid; place-items: center;
+}
+.nav button:hover { color: var(--text); }
+.nav .active { background: var(--card-2); color: var(--text); }
+
+@keyframes pulse { 50% { opacity: 0.35; } }
+
+@media (max-width: 640px) {
+  .name { display: none; }
+  .hideSm { display: none; }
+}

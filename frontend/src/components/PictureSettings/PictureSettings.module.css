@@ -1,0 +1,20 @@
+.card { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.head :global(.eyebrow) { display: inline-flex; align-items: center; gap: 6px; }
+.mode { font-size: 15px; font-weight: 500; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 28px; }
+.row { display: grid; grid-template-columns: 120px minmax(0, 1fr) 34px; align-items: center; gap: 10px; font-size: 13px; }
+.label { color: var(--muted); }
+.bar { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.val { font-family: var(--mono); text-align: right; }
+.text { grid-column: span 2; }
+.note { margin: 0; font-size: 12px; color: var(--faint); }
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+.adjust { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--line); }
+.adjustText { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 200px; font-size: 12.5px; color: var(--muted); }
+.adjustText strong { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text); font-weight: 600; }
+.adjustCtl { display: flex; align-items: center; gap: 14px; }
+.adjustBtns { display: flex; flex-direction: column; gap: 6px; }
+.adjustBtns :global(.btn) { display: inline-flex; align-items: center; gap: 6px; justify-content: center; }
+.error { margin: 0; font-size: 12.5px; color: var(--warn); }

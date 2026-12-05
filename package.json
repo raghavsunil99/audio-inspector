@@ -1,0 +1,45 @@
+{
+  "name": "audio-inspector",
+  "version": "1.0.0",
+  "description": "Real-time home theatre monitor and remote for Sonos soundbars and LG webOS TVs",
+  "scripts": {
+    "setup": "npm install && npm --prefix frontend install",
+    "dev": "concurrently -k -n api,web -c magenta,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "tsx watch server/index.ts",
+    "dev:web": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "npm run build && tsx server/index.ts",
+    "typecheck": "tsc -p . && npm --prefix frontend exec -- tsc -b",
+    "apk": "npm --prefix frontend run apk",
+    "test": "tsx server/test-automations.ts && tsx server/test-assistant.ts"
+  },
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/ws": "^8.18.2",
+    "concurrently": "^10.1.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "dependencies": {
+    "ws": "^8.23.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/raghavsunil99/audio-inspector.git"
+  },
+  "keywords": [
+    "sonos",
+    "lg",
+    "webos",
+    "dolby-atmos",
+    "home-theater",
+    "react",
+    "capacitor"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}
