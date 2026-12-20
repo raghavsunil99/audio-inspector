@@ -4,6 +4,7 @@
  */
 import { decode } from './formats'
 import type { ScreenStats } from './assistant'
+import { formatRate, MIN_WINDOW, type StreamRateState } from './devmode'
 import { dynamicRangeFromPictureMode } from './lg'
 import type { HistoryEntry, LgDevice, Snapshot, SonosDevice, Source, Sourced } from './types'
 import { now } from './transport'
@@ -22,6 +23,7 @@ export class Hub {
   lastActive: Snapshot['lastActive'] = null
   private lastCode: number | null = null
   private stats: ScreenStats | null = null
+  streamRate: StreamRateState | null = null
   private changedAt: number | null = null
 
   private host: 'mac' | 'phone'
@@ -59,6 +61,17 @@ export class Hub {
     if (!s) return null
     if (now() - s.at > (s.via === 'screen' ? 120 : 900) || (this.lg.appId ?? null) !== s.appId || this.lg.status !== 'connected') return null
     return s
+  }
+
+  private streamRateValue(): Sourced<string> {
+    const r = this.streamRate
+    if (!r || r.status === 'off') return sourced<string>(null, null, false, 'Needs LG Developer Mode set up with the webOS CLI (Mac only)')
+    if (r.status === 'unavailable') return sourced<string>(null, null, false, `Developer Mode shell not reachable (${r.error ?? 'unknown'}). Session may have expired; retrying every minute`)
+    if (r.status === 'connecting') return sourced<string>(null, null, false, 'Connecting to the TV’s Developer Mode shell')
+    if (this.lg.playState !== 'playing') return sourced<string>(null, null, false, 'Measured only while an app is playing')
+    if (!r.reading) return sourced<string>(null, null, false, `Measuring… ${Math.round(r.collected)} of ${MIN_WINDOW} s`)
+    return sourced(formatRate(r.reading.bps), 'devmode', false,
+      `Whole-TV download over the last ${Math.round(r.reading.window)} s: video + audio + overhead, not the encoded bitrate. Reads high while the app fills its buffer`)
   }
 
   snapshot(): Snapshot {
@@ -109,6 +122,7 @@ export class Hub {
         bitrate: st?.videoBitrate ? sourced(st.videoBitrate, via, true, photoNote)
           : sourced<string>(null, null, false, 'Stays inside the streaming app. Use “Read stats from a photo” if the app has a stats screen'),
         codec: st?.videoCodec ? sourced(st.videoCodec, via, true, photoNote) : sourced<string>(null, null, false, 'Not reported'),
+        streamRate: this.streamRateValue(),
       },
       devices: { sonos: this.sonos, lg: this.lg },
       history: this.history,

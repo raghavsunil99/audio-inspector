@@ -44,6 +44,16 @@ export interface Transport {
   binary(url: string, timeoutMs: number): Promise<BinaryResponse>
   /** Send one UDP datagram (hex payload) to each address. Used for Wake-on-LAN. */
   udpBroadcast(hex: string, port: number, addresses: string[]): Promise<void>
+  /**
+   * Optional (Mac only): run a command in the LG TV's Developer Mode shell and stream its output
+   * lines. Credentials come from the webOS CLI's own device file, never from the engine.
+   */
+  devShell?(ip: string, command: string, onLine: (line: string) => void): Promise<DevShell>
+}
+
+export interface DevShell {
+  close(): void
+  onClose(cb: (reason: string) => void): void
 }
 
 export interface ConfigStore {

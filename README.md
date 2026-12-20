@@ -51,6 +51,7 @@ It is built for a **Sonos Arc + Sub + 2 × Era 100** on an **LG OLED C4** over H
 | **Channel map** | A top-down view of the signal's layout (2.0 / 5.1 / 7.1), with Atmos height shown separately and each channel labelled with the Sonos speaker that plays it. |
 | **Speaker system** | Soundbar, sub and surrounds read from the Sonos topology, with each speaker's role. |
 | **Video** | SDR / HDR / Dolby Vision, inferred from the TV's picture mode, plus the live TV picture settings. |
+| **Stream download rate** | With the TV in Developer Mode (Mac only): the TV's measured network download while an app plays, averaged over 30–60 s. Close to the stream's video + audio bitrate, labelled as a download rate. |
 | **Bitrate & resolution** | Read from a streaming app's own stats overlay: the app takes a TV screenshot and Gemini reads the numbers. Optional, and labelled as such. |
 | **History** | Every format change this session, with times. |
 

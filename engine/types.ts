@@ -1,7 +1,8 @@
 /** Shared data model: produced by the engine, consumed by every UI. */
 
 /** 'photo' / 'screen' = read by Gemini from a photo, or a TV screenshot, of the app's own stats overlay */
-export type Source = 'sonos' | 'lg' | 'demo' | 'mic' | 'photo' | 'screen' | null
+/** 'devmode' = measured on the TV itself through its Developer Mode shell */
+export type Source = 'sonos' | 'lg' | 'demo' | 'mic' | 'photo' | 'screen' | 'devmode' | null
 
 export interface Sourced<T> {
   value: T | null
@@ -41,6 +42,8 @@ export interface VideoState {
   frameRate: Sourced<string>
   bitrate: Sourced<string>
   codec: Sourced<string>
+  /** The TV's measured download rate while the app plays (video + audio + overhead). Not the encoded bitrate. */
+  streamRate: Sourced<string>
 }
 
 export type SpeakerRole = 'soundbar' | 'sub' | 'surround-left' | 'surround-right' | 'other'

@@ -13,7 +13,7 @@ let autos: Automations = defaultAutomations('mac')
 
 const snap = {
   audio: { activity: 'active', formatLabel: { value: 'Dolby Digital Plus 5.1' }, channels: { value: '5.1' }, atmos: { value: false }, codec: { value: 'E-AC-3' }, bitrate: { value: null, note: 'x' } },
-  video: { dynamicRange: { value: 'SDR' }, pictureMode: { value: 'filmMaker' }, resolution: { value: null }, bitrate: { value: null } },
+  video: { dynamicRange: { value: 'SDR' }, pictureMode: { value: 'filmMaker' }, resolution: { value: null }, bitrate: { value: null }, streamRate: { value: null } },
   devices: {
     sonos: { status: 'connected', name: 'TV Room', model: 'Sonos Arc', sound: { volume: 20 }, extras: {}, system: [] },
     lg: { status: 'connected', appId: 'amazon', appName: 'Prime Video', apps: [{ id: 'netflix', title: 'Netflix', icon: null }, { id: 'amazon', title: 'Prime Video', icon: null }], inputs: [{ id: 'HDMI_2', label: 'Sonos Sound Bar', appId: null, connected: true }] },

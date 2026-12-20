@@ -82,6 +82,7 @@ export function demoSnapshot(key: string): Snapshot {
       frameRate: d(active ? '23.976 fps' : null),
       bitrate: d(active ? '15.2 Mbps' : null),
       codec: d(active ? 'HEVC' : null),
+      streamRate: d(active ? '16.1 Mbps' : null),
     },
     devices: {
       sonos: { status: activity === 'disconnected' ? 'disconnected' : 'connected', name: 'Demo Room', model: 'Sonos Arc', ip: '—', software: '—', lastSeen: now, extras: { subEnabled: true, surroundEnabled: true }, system: sys },

@@ -82,7 +82,7 @@ export function stateSummary(s: Snapshot): Record<string, unknown> {
       status: a.activity, format: a.formatLabel.value, channels: a.channels.value, atmos: a.atmos.value,
       codec: a.codec.value, bitrate: a.bitrate.value ?? 'unavailable', bitrateNote: a.bitrate.note,
     },
-    video: { dynamicRange: s.video.dynamicRange.value, pictureMode: s.video.pictureMode.value, resolution: s.video.resolution.value ?? 'unavailable', bitrate: s.video.bitrate.value ?? 'unavailable' },
+    video: { dynamicRange: s.video.dynamicRange.value, pictureMode: s.video.pictureMode.value, resolution: s.video.resolution.value ?? 'unavailable', bitrate: s.video.bitrate.value ?? 'unavailable', streamDownloadRate: s.video.streamRate?.value ?? 'unavailable' },
     sonos: {
       status: so.status, room: so.name, model: so.model, sound: so.sound, ...so.extras,
       speakers: (so.system ?? []).map((x) => `${x.model} (${x.roleLabel})`),
@@ -104,6 +104,7 @@ function systemText(deps: AssistantDeps): string {
     'Answer briefly and plainly. Use the tools to act when the user asks for a change; otherwise just answer.',
     'Only state facts found in the device state below. If a value is "unavailable" or missing, say the devices do not report it. Never guess a bitrate, sample rate or resolution.',
     'Audio and video bitrate are only known after the user photographs the TV\'s own stats screen with "Read stats from a photo".',
+    'streamDownloadRate is the whole TV\'s measured network download while the app plays (video + audio + overhead), averaged over 30-60 s. It is not the video or audio bitrate: say so if you quote it as an estimate of the stream size.',
     'Picture settings (brightness, picture mode) can be read here, but changed only in the TV’s own Picture menu: open it with tv_picture_menu, then the user uses the arrow keys.',
     `Volume cannot be set above ${ASSISTANT_MAX_VOLUME} from here. Turning the TV off always goes through a 1-minute cancellable timer.`,
     `Night-sound schedule: ${n.enabled ? 'on' : 'off'}, ${n.start}-${n.end}.`,

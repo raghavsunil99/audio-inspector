@@ -29,6 +29,19 @@ OLED55C46LA, on 5 Dec 2026.
   read by Gemini. It is a one-off reading, can be misread, and only exists where the app has such a
   screen (reported for Netflix; not confirmed for Prime Video or JioHotstar). The router offers no
   traffic counters (no UPnP gateway service answered).
+- **Stream download rate (LG Developer Mode, Mac only).** With the TV in Developer Mode and the
+  webOS CLI set up (`ares-setup-device`, which saves `~/.webos/tv/novacom-devices.json` and the key in
+  `~/.ssh`), the Mac server keeps one SSH session to the TV's jailed shell and reads the Wi-Fi/Ethernet
+  byte counters once a second. While the foreground app plays it shows a 30–60 s average. This is
+  the whole TV's download (video + audio + subtitles + overhead), so it reads close to, but above,
+  the encoded bitrate, and high while the app fills its buffer after starting or seeking. It resets
+  on app or stream change. It is labelled "measured", never as video or audio bitrate. The
+  dev-mode session expires unless renewed in the Developer Mode app; the value then shows
+  "Unavailable" and the app retries every minute. Not on Android (no SSH in the phone app).
+  Checked on 20 Dec 2026 on the C4: in the dev-mode shell the webOS bus (`luna-send-pub`) answers
+  nothing, and the video decoder, display and audio DSP status files (`/proc/lxvdec`, `/proc/lxvo`,
+  `/proc/sdec`, `/proc/aaudio`) are root-only. So Developer Mode gives no codec, resolution or
+  per-stream audio/video bitrate.
 - **Audio bitrate.** Neither Sonos nor LG exposes it. Checked: Sonos UPnP, the Sonos diagnostic pages
   (`/status`, `/support/review`), and every LG service this app can reach. Getting it would need the
   bitstream itself, via an HDMI eARC analyzer plus Dolby/DTS frame-header parsing. Shown as
