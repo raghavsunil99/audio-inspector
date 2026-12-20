@@ -209,6 +209,8 @@ export function Settings({ snap, demo, onDemo, theme, onTheme, layout, onLayout 
             <tr><td>HDR / Dolby Vision</td><td>LG picture mode</td><td className={styles.ok}>Inferred</td></tr>
             <tr><td>Video resolution · frame rate</td><td>—</td><td className={styles.no}>Not exposed by webOS</td></tr>
             <tr><td>Video bitrate</td><td>—</td><td className={styles.no}>Stays inside the streaming app</td></tr>
+            <tr><td>Stream download rate (whole TV, 30–60 s average)</td><td>LG Developer Mode shell · network counters (Mac only)</td><td className={styles.ok}>Measured. Close to video + audio bitrate, not the same thing</td></tr>
+            <tr><td>Decoder stats (codec, resolution, audio bitrate) in Developer Mode</td><td>—</td><td className={styles.no}>Root-only on the TV; the dev-mode shell can’t read them</td></tr>
             <tr><td>Sonos sound controls (volume, night sound, levels…)</td><td>Sonos UPnP</td><td className={styles.ok}>Supported</td></tr>
             <tr><td>Brightness and picture mode</td><td>TV’s own Picture menu, opened by the app</td><td className={styles.ok}>Adjusted in the TV menu with the app’s arrow keys</td></tr>
             <tr><td>TV controls (apps, inputs, remote keys, power, screen)</td><td>LG webOS SSAP</td><td className={styles.ok}>Supported after pairing</td></tr>

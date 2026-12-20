@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import type { Sourced } from '../../types/audio'
 import styles from './ValueCard.module.css'
 
-const SOURCE_LABEL: Record<string, string> = { sonos: 'Sonos', lg: 'LG TV', demo: 'Demo', mic: 'Mic', photo: 'Photo of TV stats', screen: 'TV stats overlay' }
+const SOURCE_LABEL: Record<string, string> = { sonos: 'Sonos', lg: 'LG TV', demo: 'Demo', mic: 'Mic', photo: 'Photo of TV stats', screen: 'TV stats overlay', devmode: 'TV dev mode · measured' }
 
 interface Props {
   label: string

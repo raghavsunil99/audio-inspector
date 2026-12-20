@@ -2,6 +2,7 @@
  * Engine: owns the device monitors, config and snapshot stream.
  * Hosted by the Mac server (Node) and by the Android app (in the WebView).
  */
+import { StreamRateMonitor } from './devmode'
 import { Hub } from './hub'
 import * as lg from './lg'
 import * as sonos from './sonos'
@@ -37,6 +38,7 @@ export class Engine {
   private autoDeps: AutomationDeps
   private autoTimer: ReturnType<typeof setInterval> | null = null
   private sonosWasUp = false
+  private rate: StreamRateMonitor
 
   constructor(t: Transport, store: ConfigStore, host: 'mac' | 'phone') {
     this.t = t
@@ -60,8 +62,13 @@ export class Engine {
       this.sonosWasUp = up
       this.emit()
     })
+    this.rate = new StreamRateMonitor(t, () => { this.hub.streamRate = this.rate.state; this.emit() })
     this.lg = new lg.LgMonitor(t, (s) => {
       this.hub.setLg(s)
+      const on = s.status === 'connected' && !/standby|suspend|power off/i.test(s.power ?? '')
+      this.rate.setIp(on ? s.ip ?? this.lg.ip : null)
+      this.rate.setContext(`${s.appId ?? ''}|${s.mediaId ?? ''}`, on && s.playState === 'playing')
+      this.hub.streamRate = this.rate.state
       // Screen off / screensaver keep the app; only lost connection or standby counts as leaving.
       const off = s.status !== 'connected' || /standby|suspend|power off/i.test(s.power ?? '')
       this.auto.setApp(off ? null : s.appId ?? null)

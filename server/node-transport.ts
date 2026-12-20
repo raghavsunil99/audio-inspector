@@ -1,9 +1,11 @@
 import dgram from 'node:dgram'
 import fs from 'node:fs/promises'
 import https from 'node:https'
+import os from 'node:os'
 import path from 'node:path'
+import { Client } from 'ssh2'
 import WebSocket from 'ws'
-import type { BinaryResponse, ConfigStore, HttpRequest, HttpResponse, SsdpReply, Transport, WsConn } from '../engine/transport'
+import type { BinaryResponse, ConfigStore, DevShell, HttpRequest, HttpResponse, SsdpReply, Transport, WsConn } from '../engine/transport'
 import type { Config } from '../engine/types'
 
 export const nodeTransport: Transport = {
@@ -88,6 +90,50 @@ export const nodeTransport: Transport = {
       })
     })
   },
+
+  async devShell(ip: string, command: string, onLine: (line: string) => void): Promise<DevShell> {
+    const dev = await webosDevice(ip)
+    const privateKey = await fs.readFile(dev.keyPath)
+    return new Promise((resolve, reject) => {
+      const c = new Client()
+      let closeCb: (r: string) => void = () => {}
+      let done = false
+      const end = (r: string) => { if (!done) { done = true; closeCb(r) } }
+      c.on('ready', () => {
+        c.exec(command, (err, stream) => {
+          if (err) { c.end(); return reject(err) }
+          let buf = ''
+          stream.on('data', (d: Buffer) => {
+            buf += d.toString()
+            let i
+            while ((i = buf.indexOf('\n')) >= 0) { onLine(buf.slice(0, i)); buf = buf.slice(i + 1) }
+          })
+          stream.on('close', () => { c.end(); end('command ended') })
+          resolve({ close: () => { done = true; c.end() }, onClose: (cb) => { closeCb = cb } })
+        })
+      })
+      c.on('error', (e) => { reject(e); end(e.message) })
+      c.on('close', () => end('connection closed'))
+      // The key is decrypted in memory with the passphrase the webOS CLI saved; nothing is written.
+      c.connect({ host: ip, port: dev.port, username: dev.username, privateKey, passphrase: dev.passphrase,
+        readyTimeout: 8000, keepaliveInterval: 15000 })
+    })
+  },
+}
+
+/** LG Developer Mode credentials as saved by `ares-setup-device` (~/.webos/tv/novacom-devices.json). */
+async function webosDevice(ip: string) {
+  const file = path.join(os.homedir(), '.webos', 'tv', 'novacom-devices.json')
+  let list: { host?: string; port?: string | number; username?: string; passphrase?: string; privateKey?: { openSsh?: string } }[]
+  try { list = JSON.parse(await fs.readFile(file, 'utf8')) } catch { throw new Error('No webOS CLI device file (run ares-setup-device)') }
+  const d = list.find((x) => x.host === ip && x.username === 'prisoner' && x.privateKey?.openSsh)
+  if (!d) throw new Error(`No Developer Mode device for ${ip} in the webOS CLI device file`)
+  return {
+    port: Number(d.port ?? 9922),
+    username: 'prisoner',
+    passphrase: d.passphrase || undefined,
+    keyPath: path.join(os.homedir(), '.ssh', path.basename(d.privateKey!.openSsh!)),
+  }
 }
 
 export function fileStore(file: string): ConfigStore {

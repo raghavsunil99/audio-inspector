@@ -1,4 +1,4 @@
-import { Sun, Monitor, Gauge, Film, Palette } from 'lucide-react'
+import { Sun, Monitor, Gauge, Film, Palette, Download } from 'lucide-react'
 import type { VideoState } from '../../types/audio'
 import { ValueCard } from '../ValueCard/ValueCard'
 import styles from './VideoPanel.module.css'
@@ -13,6 +13,7 @@ export function VideoPanel({ video }: { video: VideoState }) {
         <ValueCard label="Resolution" icon={<Monitor size={15} />} data={video.resolution} />
         <ValueCard label="Frame rate" icon={<Film size={15} />} data={video.frameRate} />
         <ValueCard label="Video bitrate" icon={<Gauge size={15} />} data={video.bitrate} />
+        <ValueCard label="Stream download rate" icon={<Download size={15} />} data={video.streamRate} />
       </div>
     </section>
   )
