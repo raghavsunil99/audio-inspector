@@ -84,7 +84,13 @@ export class StreamRateMonitor {
   private firstAt: number | null = null
   state: StreamRateState = { status: 'off', reading: null, collected: 0, error: null }
 
-  constructor(private t: Transport, private onUpdate: () => void) {}
+  private t: Transport
+  private onUpdate: () => void
+
+  constructor(t: Transport, onUpdate: () => void) {
+    this.t = t
+    this.onUpdate = onUpdate
+  }
 
   setIp(ip: string | null) {
     if (ip === this.ip) return
